@@ -1,22 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, NavLink } from 'react-router-dom'
 import Main from './pages/main'
-import 'bootstrap/dist/css/bootstrap.min.css';
+import GoogleTranslate from './pages/google'
+import './index.css'
+import './App.css'
+import Detail from './pages/detail'
+import Edit from './pages/edit'
+
 function App() {
-
   return (
-    <>
-      <BrowserRouter>
+    <BrowserRouter>
+      <div className="app-container">
+        <nav className="app-navbar">
+          <NavLink to="/" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            📝 Notes
+          </NavLink>
+          <NavLink to="/google-translate" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            🌐 Translate
+          </NavLink>
+        </nav>
+        <main className="main-content">
           <Routes>
-              <Route path='/' element={<Main/>}/>
-
+            <Route path='/' element={<Main/>}/>
+            <Route path='/detail/:id' element={<Detail/>}/>
+            <Route path='/edit/:id' element={<Edit/>}/>
+            <Route path='/google-translate' element={<GoogleTranslate/>}/>
           </Routes>
-      
-      </BrowserRouter>
-    </>
+        </main>
+      </div>
+    </BrowserRouter>
   )
 }
 
